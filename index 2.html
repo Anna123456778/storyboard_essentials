@@ -1,0 +1,502 @@
+
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* { font-family: 'Montserrat', sans-serif; }
+.sb { padding: 1rem 0; }
+.sb-header { display: grid; grid-template-columns: 2fr 1.5fr 1.5fr; gap: 1px; background: var(--color-border-tertiary); border-radius: var(--border-radius-md) var(--border-radius-md) 0 0; overflow: hidden; }
+.sb-header-cell { background: var(--color-background-secondary); padding: 8px 14px; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--color-text-secondary); }
+.sb-row { display: grid; grid-template-columns: 2fr 1.5fr 1.5fr; gap: 1px; background: var(--color-border-tertiary); overflow: hidden; }
+.sb-row:last-child { border-radius: 0 0 var(--border-radius-md) var(--border-radius-md); }
+.sb-cell { background: var(--color-background-primary); padding: 14px; vertical-align: top; }
+.frame-label { font-size: 10px; font-weight: 600; color: #0C447C; background: #E6F1FB; display: inline-block; padding: 2px 8px; border-radius: 20px; margin-bottom: 8px; }
+.mock { border: 1.5px dashed var(--color-border-secondary); border-radius: var(--border-radius-md); overflow: hidden; }
+.mock-bar { background: var(--color-background-secondary); padding: 5px 8px; border-bottom: 0.5px solid var(--color-border-tertiary); font-size: 9px; color: var(--color-text-tertiary); display: flex; justify-content: space-between; }
+.mock-body { padding: 8px 10px; }
+.mock-tag { display: inline-block; font-size: 9px; font-weight: 600; padding: 2px 6px; border-radius: 20px; background: #E6F1FB; color: #0C447C; margin-bottom: 5px; }
+.mock-title { font-size: 10px; font-weight: 600; color: var(--color-text-primary); margin: 0 0 2px; line-height: 1.3; }
+.mock-sub { font-size: 9px; color: var(--color-text-secondary); margin: 0 0 6px; }
+.mock-divider { border: none; border-top: 0.5px solid var(--color-border-tertiary); margin: 0 0 6px; }
+.mock-label { font-size: 8px; font-weight: 600; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: .05em; margin: 0 0 4px; }
+.mock-obj { display: flex; align-items: flex-start; gap: 5px; margin-bottom: 3px; }
+.mock-dot { width: 4px; height: 4px; border-radius: 50%; background: #378ADD; margin-top: 3px; flex-shrink: 0; }
+.mock-obj-text { font-size: 8px; color: var(--color-text-primary); line-height: 1.4; }
+.mock-btn { display: inline-flex; align-items: center; gap: 4px; font-size: 8px; font-weight: 600; padding: 4px 10px; border-radius: 5px; background: #185FA5; color: #E6F1FB; margin-top: 6px; }
+.mock-btn-outline { display: inline-flex; align-items: center; gap: 4px; font-size: 8px; font-weight: 600; padding: 4px 10px; border-radius: 5px; border: 0.5px solid var(--color-border-secondary); color: var(--color-text-primary); margin-top: 6px; }
+.mock-video { background: var(--color-background-secondary); border-radius: 4px; height: 54px; display: flex; align-items: center; justify-content: center; margin-bottom: 6px; }
+.mock-play { width: 18px; height: 18px; border-radius: 50%; background: #185FA5; display: flex; align-items: center; justify-content: center; }
+.mock-play-tri { width: 0; height: 0; border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-left: 7px solid #E6F1FB; margin-left: 1px; }
+.mock-controls { display: flex; align-items: center; gap: 6px; }
+.mock-progress { flex: 1; height: 2px; background: var(--color-border-tertiary); border-radius: 1px; }
+.mock-progress-fill { width: 30%; height: 2px; background: #185FA5; border-radius: 1px; }
+.mock-time { font-size: 8px; color: var(--color-text-tertiary); }
+.mock-speeds { display: flex; gap: 3px; margin-top: 5px; }
+.mock-speed { font-size: 8px; padding: 1px 5px; border-radius: 3px; border: 0.5px solid var(--color-border-secondary); color: var(--color-text-secondary); }
+.mock-speed-active { background: #185FA5; color: #E6F1FB; border-color: #185FA5; }
+.mock-pdf { border: 0.5px solid var(--color-border-secondary); border-radius: 6px; padding: 8px; display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.mock-pdf-icon { width: 24px; height: 28px; background: #FCEBEB; border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: 7px; font-weight: 600; color: #791F1F; flex-shrink: 0; }
+.mock-pdf-info { flex: 1; }
+.mock-pdf-name { font-size: 9px; font-weight: 600; color: var(--color-text-primary); margin: 0; }
+.mock-pdf-size { font-size: 8px; color: var(--color-text-tertiary); margin: 0; }
+.mock-textarea { border: 0.5px solid var(--color-border-secondary); border-radius: 4px; padding: 6px; height: 36px; margin-bottom: 6px; }
+.mock-textarea-text { font-size: 8px; color: var(--color-text-tertiary); }
+.mock-quiz-tag { display: inline-block; font-size: 8px; font-weight: 600; padding: 2px 6px; border-radius: 20px; background: #FCEBEB; color: #791F1F; margin-bottom: 5px; }
+.mock-question { font-size: 9px; font-weight: 600; color: var(--color-text-primary); margin: 0 0 6px; line-height: 1.4; }
+.mock-option { display: flex; align-items: center; gap: 6px; padding: 4px 6px; border: 0.5px solid var(--color-border-tertiary); border-radius: 4px; margin-bottom: 3px; }
+.mock-option-letter { width: 12px; height: 12px; border-radius: 2px; background: var(--color-background-secondary); display: flex; align-items: center; justify-content: center; font-size: 7px; font-weight: 600; color: var(--color-text-secondary); flex-shrink: 0; }
+.mock-option-text { font-size: 8px; color: var(--color-text-primary); }
+.mock-script-row { display: grid; grid-template-columns: 36px 1fr 1fr; gap: 4px; margin-bottom: 4px; align-items: start; }
+.mock-script-time { font-size: 8px; font-weight: 600; color: var(--color-text-secondary); }
+.mock-script-screen { font-size: 8px; color: var(--color-text-secondary); background: var(--color-background-secondary); border-radius: 3px; padding: 3px 5px; line-height: 1.4; }
+.mock-script-narr { font-size: 8px; color: var(--color-text-primary); border-radius: 3px; padding: 3px 5px; line-height: 1.4; border: 0.5px solid var(--color-border-tertiary); }
+.mock-bloom { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 2px; }
+.mock-bloom-header { font-size: 7px; font-weight: 600; color: var(--color-text-secondary); text-transform: uppercase; padding: 2px 4px; background: var(--color-background-secondary); border-radius: 2px; }
+.mock-bloom-cell { font-size: 7px; color: var(--color-text-primary); padding: 3px 4px; background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: 2px; line-height: 1.3; }
+.mock-summary { display: flex; gap: 4px; margin-bottom: 6px; }
+.mock-summary-box { flex: 1; background: var(--color-background-secondary); border-radius: 4px; padding: 6px; text-align: center; }
+.mock-summary-num { font-size: 11px; font-weight: 600; color: var(--color-text-primary); }
+.mock-summary-label { font-size: 7px; color: var(--color-text-secondary); }
+.content-label { font-size: 10px; font-weight: 600; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: .05em; margin: 0 0 6px; }
+.content-block { font-size: 12px; color: var(--color-text-primary); line-height: 1.6; }
+.rationale-block { font-size: 12px; color: var(--color-text-primary); line-height: 1.6; }
+.principle { display: inline-block; font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 20px; background: #E1F5EE; color: #085041; margin-top: 8px; margin-right: 4px; }
+.principle-purple { background: #EEEDFE; color: #3C3489; }
+.principle-amber { background: #FAEEDA; color: #633806; }
+</style>
+<div class="sb">
+  <div class="sb-header">
+    <div class="sb-header-cell">Screen mock</div>
+    <div class="sb-header-cell">Content / Narration</div>
+    <div class="sb-header-cell">Design Rationale</div>
+  </div>
+
+  <div class="sb-row" style="background:none; gap:0; display:block; margin-bottom:2px;">
+    <div class="sb-cell" style="background:#F7F9FC; border:1.5px solid var(--color-border-secondary); border-radius:var(--border-radius-md); padding:16px 20px;">
+      <div style="display:flex; gap:32px; flex-wrap:wrap;">
+        <div style="flex:1; min-width:180px;">
+          <div style="font-size:9px; font-weight:600; text-transform:uppercase; letter-spacing:.06em; color:var(--color-text-secondary); margin-bottom:4px;">Learner</div>
+          <div style="font-size:12px; color:var(--color-text-primary); line-height:1.6;">Primary school teachers (grades 1-4), Ukraine. Mixed digital confidence, 25-45 years old. Taking the course voluntarily via readyto.net as part of a professional development programme. Accessed mostly on mobile, asynchronously.</div>
+        </div>
+        <div style="flex:1; min-width:180px;">
+          <div style="font-size:9px; font-weight:600; text-transform:uppercase; letter-spacing:.06em; color:var(--color-text-secondary); margin-bottom:4px;">Context</div>
+          <div style="font-size:12px; color:var(--color-text-primary); line-height:1.6;">Lesson 01 of 4 · Block 7 "Classroom Environment" · Estimated seat time: 25 min. Learners access during breaks or after school. No live sessions - fully async.</div>
+        </div>
+        <div style="flex:1; min-width:180px;">
+          <div style="font-size:9px; font-weight:600; text-transform:uppercase; letter-spacing:.06em; color:var(--color-text-secondary); margin-bottom:4px;">ID approach &amp; colour system</div>
+          <div style="font-size:12px; color:var(--color-text-primary); line-height:1.6;">ADDIE + Bloom's Taxonomy + Cognitive Load Theory. Every design decision is documented in the rationale column.<br><br><span style="display:inline-block; font-size:10px; font-weight:600; padding:2px 8px; border-radius:20px; background:#E1F5EE; color:#085041; margin-right:6px;">green = auto-check</span><span style="display:inline-block; font-size:10px; font-weight:600; padding:2px 8px; border-radius:20px; background:#E6F1FB; color:#0C447C;">blue = moderator</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sb-row">
+    <div class="sb-cell">
+      <div class="frame-label">Frame 01 - Learning objectives</div>
+      <div class="mock">
+        <div class="mock-bar"><span>Starter Pack › Block 7 › Lesson 01</span><span>1 / 4</span></div>
+        <div class="mock-body">
+          <div class="mock-tag">Lesson 01</div>
+          <p class="mock-title">Classroom walls as a learning tool</p>
+          <p class="mock-sub">Estimated time: 25 min · Block 7</p>
+          <hr class="mock-divider"/>
+          <p class="mock-label">After this lesson you will be able to:</p>
+          <div class="mock-obj"><div class="mock-dot"></div><div class="mock-obj-text">Explain why classroom walls are a learning tool</div></div>
+          <div class="mock-obj"><div class="mock-dot"></div><div class="mock-obj-text">Identify main types of learning walls</div></div>
+          <div class="mock-obj"><div class="mock-dot"></div><div class="mock-obj-text">Organize space for motivation and safety</div></div>
+          <div class="mock-obj"><div class="mock-dot"></div><div class="mock-obj-text">Choose and implement one wall category</div></div>
+          <div class="mock-btn">Start lesson →</div>
+        </div>
+      </div>
+    </div>
+    <div class="sb-cell">
+      <p class="content-label">On screen</p>
+      <div class="content-block">LMS screen with lesson title, estimated time, and 4 learning objectives written with Bloom action verbs. Button "Start lesson" leads to Frame 02. Progress: Lesson 1 of 4.</div>
+    </div>
+    <div class="sb-cell">
+      <div class="rationale-block">Explicit objectives reduce cognitive anxiety. Learners know what to expect - the brain processes incoming information as familiar, lowering stress before the lesson begins.</div>
+      <span class="principle">Cognitive Load Management</span>
+    </div>
+  </div>
+
+  <div class="sb-row">
+    <div class="sb-cell">
+      <div class="frame-label">Frame 02 - Video player</div>
+      <div class="mock">
+        <div class="mock-bar"><span>Lesson 01 · Video</span><span>12:00</span></div>
+        <div class="mock-body">
+          <div class="mock-video">
+            <div class="mock-play"><div class="mock-play-tri"></div></div>
+          </div>
+          <div class="mock-controls">
+            <div class="mock-progress"><div class="mock-progress-fill"></div></div>
+            <div class="mock-time">0:00 / 12:00</div>
+          </div>
+          <div class="mock-speeds">
+            <div class="mock-speed">0.75x</div>
+            <div class="mock-speed mock-speed-active">1x</div>
+            <div class="mock-speed">1.5x</div>
+            <div class="mock-speed">CC</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sb-cell">
+      <p class="content-label">On screen</p>
+      <div class="content-block">YouTube embed inside LMS. Duration visible before play. Speed controls: 0.75x / 1x / 1.5x. Subtitles toggle (CC). Video cannot be skipped on first view.</div>
+    </div>
+    <div class="sb-cell">
+      <div class="rationale-block">Showing duration upfront lets learners plan their time. Speed and subtitle controls respect different learning preferences and reduce cognitive load.</div>
+      <span class="principle">Learner Autonomy</span>
+      <span class="principle">Cognitive Load Management</span>
+    </div>
+  </div>
+
+  <div class="sb-row">
+    <div class="sb-cell">
+      <div class="frame-label">Frame 02b - Narration script</div>
+      <div class="mock">
+        <div class="mock-bar"><span>Video script · 5 beats</span></div>
+        <div class="mock-body">
+          <div class="mock-script-row">
+            <div class="mock-script-time">0:00</div>
+            <div class="mock-script-screen">Presenter on camera</div>
+            <div class="mock-script-narr">Hook: where do your eyes go in the first 30 sec?</div>
+          </div>
+          <div class="mock-script-row">
+            <div class="mock-script-time">1:10</div>
+            <div class="mock-script-screen">3 neuroscience labels</div>
+            <div class="mock-script-narr">Why: stress blocks learning, dopamine, naming emotions</div>
+          </div>
+          <div class="mock-script-row">
+            <div class="mock-script-time">2:45</div>
+            <div class="mock-script-screen">6 wall categories</div>
+            <div class="mock-script-narr">What: six categories from YEARS guide</div>
+          </div>
+          <div class="mock-script-row">
+            <div class="mock-script-time">6:00</div>
+            <div class="mock-script-screen">3-type framework</div>
+            <div class="mock-script-narr">How: process / acquisition / product walls</div>
+          </div>
+          <div class="mock-script-row">
+            <div class="mock-script-time">10:20</div>
+            <div class="mock-script-screen">CTA + guide link</div>
+            <div class="mock-script-narr">Close: pick one category, launch this week</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sb-cell">
+      <p class="content-label">On screen</p>
+      <div class="content-block">Two-column narration script with timecodes. Left: what appears on screen. Right: what the presenter says. 5 semantic beats cover the full 12 minutes.</div>
+    </div>
+    <div class="sb-cell">
+      <div class="rationale-block">Script is structured as Hook → Why → What → How → Close, following a problem-solution narrative arc. Each beat maps to a learning objective - theory before practice.</div>
+      <span class="principle">Cognitive Load Management</span>
+      <span class="principle principle-purple">Bloom's Taxonomy</span>
+    </div>
+  </div>
+
+  <div class="sb-row">
+    <div class="sb-cell">
+      <div class="frame-label">Frame 03 - Practice Guide</div>
+      <div class="mock">
+        <div class="mock-bar"><span>Lesson 01 · Resources</span></div>
+        <div class="mock-body">
+          <div class="mock-pdf">
+            <div class="mock-pdf-icon">PDF</div>
+            <div class="mock-pdf-info">
+              <p class="mock-pdf-name">Classroom Walls - Practice Guide</p>
+              <p class="mock-pdf-size">2.4 MB · 12 pages · Available after video</p>
+            </div>
+          </div>
+          <div style="border:0.5px solid var(--color-border-secondary); border-radius:4px; padding:6px; margin-bottom:6px;">
+            <div style="font-size:7px; font-weight:600; color:var(--color-text-secondary); text-transform:uppercase; letter-spacing:.05em; margin-bottom:5px;">Contents</div>
+            <div style="display:flex; flex-direction:column; gap:3px;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:8px; color:var(--color-text-primary);">1. Why walls work - 3 neuroscience principles</span>
+                <span style="font-size:8px; color:var(--color-text-tertiary);">p.2</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:8px; color:var(--color-text-primary);">2. Six wall categories - quick reference</span>
+                <span style="font-size:8px; color:var(--color-text-tertiary);">p.4</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:8px; color:var(--color-text-primary);">3. Step-by-step algorithm per category</span>
+                <span style="font-size:8px; color:var(--color-text-tertiary);">p.6</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:8px; color:var(--color-text-primary);">4. Checklist: is my wall working?</span>
+                <span style="font-size:8px; color:var(--color-text-tertiary);">p.10</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:8px; color:var(--color-text-primary);">5. Implementation plan template (1 week)</span>
+                <span style="font-size:8px; color:var(--color-text-tertiary);">p.12</span>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex; gap:5px;">
+            <div class="mock-btn">Preview ↗</div>
+            <div class="mock-btn-outline">Download ↓</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sb-cell">
+      <p class="content-label">On screen</p>
+      <div class="content-block">PDF card expanded with page count (12 p.), table of contents (5 sections), and two actions: Preview (opens inline viewer) and Download. Unlocked after video is completed. Learner keeps it permanently after course access ends.</div>
+    </div>
+    <div class="sb-cell">
+      <div class="rationale-block">Showing the contents before downloading reduces the "black box" effect - learner knows exactly what they're getting. Preview option lowers commitment friction. The implementation plan template (p.12) converts knowledge into a concrete next action within the same week.</div>
+      <span class="principle">Procedural Memory</span>
+      <span class="principle principle-amber">Anxiety Reduction</span>
+      <span class="principle principle-purple">Metacognitive Scaffolding</span>
+    </div>
+  </div>
+
+  <div class="sb-row">
+    <div class="sb-cell">
+      <div class="frame-label">Frame 04a - Tasks 1 &amp; 2 · Tag selection (auto-check)</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+        <div>
+          <div style="font-size:8px; font-weight:600; color:var(--color-text-secondary); text-transform:uppercase; letter-spacing:.04em; margin-bottom:4px;">Before submit</div>
+          <div class="mock">
+            <div class="mock-bar"><span>Tasks · 1 of 3</span><span style="color:#1D9E75; font-weight:600;">Auto-check</span></div>
+            <div class="mock-body">
+              <p class="mock-question" style="margin-bottom:4px;">Which category does this wall belong to?</p>
+              <div style="background:var(--color-background-secondary); border-radius:3px; height:36px; display:flex; align-items:center; justify-content:center; margin-bottom:5px; font-size:8px; color:var(--color-text-tertiary);">[wall photo]</div>
+              <div style="display:flex; flex-wrap:wrap; gap:3px; margin-bottom:5px;">
+                <div style="font-size:7px; font-weight:600; padding:2px 7px; border-radius:20px; border:0.5px solid var(--color-border-secondary); color:var(--color-text-primary);">Class memory</div>
+                <div style="font-size:7px; font-weight:600; padding:2px 7px; border-radius:20px; background:#E6F1FB; border:1.5px solid #185FA5; color:#0C447C;">Learning content</div>
+                <div style="font-size:7px; font-weight:600; padding:2px 7px; border-radius:20px; border:0.5px solid var(--color-border-secondary); color:var(--color-text-primary);">Class rules</div>
+                <div style="font-size:7px; font-weight:600; padding:2px 7px; border-radius:20px; border:0.5px solid var(--color-border-secondary); color:var(--color-text-primary);">Mood &amp; emotions</div>
+                <div style="font-size:7px; font-weight:600; padding:2px 7px; border-radius:20px; border:0.5px solid var(--color-border-secondary); color:var(--color-text-primary);">Progress tracker</div>
+              </div>
+              <div class="mock-btn" style="margin-top:2px;">Confirm →</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:8px; font-weight:600; color:var(--color-text-secondary); text-transform:uppercase; letter-spacing:.04em; margin-bottom:4px;">After submit</div>
+          <div class="mock">
+            <div class="mock-bar"><span>Tasks · 1 of 3</span><span style="color:#1D9E75; font-weight:600;">Auto-check</span></div>
+            <div class="mock-body">
+              <div style="display:flex; align-items:center; gap:4px; margin-bottom:5px; padding:4px 6px; background:#E1F5EE; border-radius:4px;">
+                <div style="width:10px; height:10px; border-radius:50%; background:#1D9E75; flex-shrink:0;"></div>
+                <span style="font-size:7px; font-weight:600; color:#085041;">Correct!</span>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:3px; margin-bottom:5px;">
+                <div style="font-size:7px; font-weight:600; padding:2px 7px; border-radius:20px; border:0.5px solid var(--color-border-secondary); color:var(--color-text-tertiary);">Class memory</div>
+                <div style="font-size:7px; font-weight:600; padding:2px 7px; border-radius:20px; background:#E1F5EE; border:1.5px solid #1D9E75; color:#085041;">Learning content ✓</div>
+                <div style="font-size:7px; font-weight:600; padding:2px 7px; border-radius:20px; border:0.5px solid var(--color-border-secondary); color:var(--color-text-tertiary);">Class rules</div>
+                <div style="font-size:7px; font-weight:600; padding:2px 7px; border-radius:20px; border:0.5px solid var(--color-border-secondary); color:var(--color-text-tertiary);">Mood &amp; emotions</div>
+                <div style="font-size:7px; font-weight:600; padding:2px 7px; border-radius:20px; border:0.5px solid var(--color-border-secondary); color:var(--color-text-tertiary);">Progress tracker</div>
+              </div>
+              <div style="border-left:2px solid #1D9E75; padding:3px 6px; background:#E1F5EE; border-radius:0 3px 3px 0; margin-bottom:5px;">
+                <p style="font-size:7px; color:var(--color-text-primary); margin:0; line-height:1.4;">Vocabulary organized for active student use - core sign of a learning content wall.</p>
+              </div>
+              <div class="mock-btn" style="margin-top:2px;">Next task →</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sb-cell">
+      <p class="content-label">On screen</p>
+      <div class="content-block">Tasks 1 and 2: platform shows a wall photo + 5 category tags in English. Learner taps one tag and confirms. Platform checks instantly. Selected tag turns blue before submit → green with checkmark after correct. Unselected tags grey out. One-line explanation teaches the WHY. Wrong answer: red banner + correct tag highlighted + explanation. Task 2 uses the same mechanic with a different photo.</div>
+    </div>
+    <div class="sb-cell">
+      <div class="rationale-block">Tag selection is lower-stakes than free text - no fear of "writing something wrong". The photo grounds the task in real classroom context. Instant check closes the retrieval loop while the image is still in working memory. Keeping all tags visible after submission lets the learner compare options rather than just see the answer in isolation. Wrong-answer state informs, not shames.</div>
+      <span class="principle">Retrieval Practice</span>
+      <span class="principle principle-amber">Anxiety Reduction</span>
+      <span class="principle">Cognitive Load Management</span>
+    </div>
+  </div>
+
+  <div class="sb-row">
+    <div class="sb-cell">
+      <div class="frame-label">Frame 04b - Task 3 · Photo + text (moderator review)</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+        <div>
+          <div style="font-size:8px; font-weight:600; color:var(--color-text-secondary); text-transform:uppercase; letter-spacing:.04em; margin-bottom:4px;">Before submit</div>
+          <div class="mock">
+            <div class="mock-bar"><span>Tasks · 3 of 3</span><span style="color:#185FA5; font-weight:600;">Moderator review</span></div>
+            <div class="mock-body">
+              <p class="mock-question" style="margin-bottom:4px;">Make or update a wall. Upload a photo and describe: what category is it and what did you want to achieve?</p>
+              <div style="border:1px dashed var(--color-border-secondary); border-radius:4px; padding:6px; text-align:center; margin-bottom:4px; background:var(--color-background-secondary);">
+                <div style="font-size:9px; color:var(--color-text-tertiary); margin-bottom:1px;">📷</div>
+                <div style="font-size:7px; color:var(--color-text-tertiary);">Upload photo of your wall</div>
+              </div>
+              <div class="mock-textarea" style="margin-bottom:4px; height:28px;"><div class="mock-textarea-text">Describe your wall here...</div></div>
+              <div style="font-size:7px; color:var(--color-text-tertiary); margin-bottom:5px;">A moderator will read and respond.</div>
+              <div class="mock-btn" style="margin-top:0;">Submit →</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:8px; font-weight:600; color:var(--color-text-secondary); text-transform:uppercase; letter-spacing:.04em; margin-bottom:4px;">After submit (pending)</div>
+          <div class="mock">
+            <div class="mock-bar"><span>Tasks · 3 of 3</span><span style="color:#185FA5; font-weight:600;">Moderator review</span></div>
+            <div class="mock-body">
+              <div style="display:flex; align-items:center; gap:4px; margin-bottom:5px; padding:4px 6px; background:#E6F1FB; border-radius:4px;">
+                <div style="width:10px; height:10px; border-radius:50%; background:#185FA5; flex-shrink:0;"></div>
+                <span style="font-size:7px; font-weight:600; color:#0C447C;">Submitted. A moderator will respond.</span>
+              </div>
+              <div style="display:flex; gap:4px; margin-bottom:4px;">
+                <div style="width:32px; height:32px; background:var(--color-background-secondary); border-radius:3px; border:0.5px solid var(--color-border-secondary); display:flex; align-items:center; justify-content:center; font-size:9px; flex-shrink:0;">📷</div>
+                <div style="border:0.5px solid var(--color-border-secondary); border-radius:3px; padding:4px; background:var(--color-background-secondary); flex:1;">
+                  <p style="font-size:7px; color:var(--color-text-primary); margin:0; line-height:1.4;">I made a vocabulary wall - students pull words during writing tasks.</p>
+                </div>
+              </div>
+              <div style="border-left:2px solid var(--color-border-secondary); padding:3px 6px; background:var(--color-background-secondary); border-radius:0 3px 3px 0; margin-bottom:5px;">
+                <p style="font-size:7px; font-weight:600; color:var(--color-text-tertiary); margin:0 0 1px;">Moderator feedback</p>
+                <p style="font-size:7px; color:var(--color-text-tertiary); margin:0; font-style:italic;">Awaiting review…</p>
+              </div>
+              <div class="mock-btn" style="margin-top:0;">Continue to Trainer →</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sb-cell">
+      <p class="content-label">On screen</p>
+      <div class="content-block">Task 3: photo upload + free-text reflection. Two required inputs - both must be filled before Submit activates. Blue badge "Moderator review" distinguishes it from auto-check tasks. Sub-label "A moderator will read and respond" - no time promise given. Post-submit: blue confirmation banner, photo thumbnail + text shown read-only, moderator block greyed with "Awaiting review…". CTA "Continue to Trainer" lets learner move forward immediately without waiting.</div>
+    </div>
+    <div class="sb-cell">
+      <div class="rationale-block">Photo upload forces real-world application - the learner must act in their classroom, not just recall theory. The text reflection activates Analyze/Apply levels of Bloom's. Requiring both inputs prevents shallow submissions. No SLA is promised because none exists - honest design prevents frustration. Greyed placeholder signals intentional pending state, not a broken system. "Continue to Trainer" protects learning momentum regardless of moderator timing.</div>
+      <span class="principle principle-purple">Bloom's Taxonomy</span>
+      <span class="principle principle-purple">Social Learning</span>
+      <span class="principle principle-amber">Anxiety Reduction</span>
+      <span class="principle">Learner Autonomy</span>
+    </div>
+  </div>
+
+  <div class="sb-row">
+    <div class="sb-cell">
+      <div class="frame-label">Frame 05 - HTML Trainer</div>
+      <div class="mock">
+        <div class="mock-bar"><span>Question 7 of 20</span><span style="color:#1D9E75; font-weight:600;">Correct: 1</span></div>
+        <div class="mock-body">
+          <div class="mock-quiz-tag">Typical mistakes</div>
+          <p class="mock-question">What is the main criterion for evaluating material on a classroom wall?</p>
+          <div class="mock-option"><div class="mock-option-letter">A</div><div class="mock-option-text">Does it match the curriculum topic</div></div>
+          <div class="mock-option" style="border-color:#185FA5; background:#E6F1FB;"><div class="mock-option-letter" style="background:#185FA5; color:#E6F1FB;">B</div><div class="mock-option-text" style="color:#0C447C;">Can a student use it independently right now</div></div>
+          <div class="mock-option"><div class="mock-option-letter">C</div><div class="mock-option-text">Did the teacher put effort into it</div></div>
+          <div class="mock-option"><div class="mock-option-letter">D</div><div class="mock-option-text">Does it look beautiful and bright</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="sb-cell">
+      <p class="content-label">On screen</p>
+      <div class="content-block">Interactive HTML trainer - 20 multiple choice questions with topic tags. Per-question feedback with explanation. Unlimited attempts. Final result visible to coordinator only after submission.</div>
+    </div>
+    <div class="sb-cell">
+      <div class="rationale-block">Low-stakes environment removes fear of judgment. Topic tags show where to look if unsure. Immediate feedback teaches the WHY - not just right/wrong. Results by topic on completion screen help learner target weak areas.</div>
+      <span class="principle">Low-Stakes Assessment</span>
+      <span class="principle principle-purple">Metacognitive Scaffolding</span>
+    </div>
+  </div>
+
+  <div class="sb-row">
+    <div class="sb-cell">
+      <div class="frame-label">Frame 06 - Design Rationale Summary</div>
+      <div class="mock">
+        <div class="mock-bar"><span>Lesson 01 · Summary</span></div>
+        <div class="mock-body">
+          <div class="mock-summary">
+            <div class="mock-summary-box"><div class="mock-summary-num">5</div><div class="mock-summary-label">Frames</div></div>
+            <div class="mock-summary-box"><div class="mock-summary-num">3</div><div class="mock-summary-label">Frameworks</div></div>
+            <div class="mock-summary-box"><div class="mock-summary-num">4</div><div class="mock-summary-label">LOs covered</div></div>
+          </div>
+          <div style="font-size:8px; color:var(--color-text-secondary); margin-bottom:4px; font-weight:600; text-transform:uppercase; letter-spacing:.04em;">Learning cycle</div>
+          <div style="display:flex; gap:3px; align-items:center; flex-wrap:wrap;">
+            <div style="font-size:8px; padding:2px 6px; border-radius:3px; background:#E6F1FB; color:#0C447C; font-weight:600;">Objectives</div>
+            <div style="font-size:9px; color:var(--color-text-tertiary);">→</div>
+            <div style="font-size:8px; padding:2px 6px; border-radius:3px; background:#E6F1FB; color:#0C447C; font-weight:600;">Video</div>
+            <div style="font-size:9px; color:var(--color-text-tertiary);">→</div>
+            <div style="font-size:8px; padding:2px 6px; border-radius:3px; background:#E6F1FB; color:#0C447C; font-weight:600;">Guide</div>
+            <div style="font-size:9px; color:var(--color-text-tertiary);">→</div>
+            <div style="font-size:8px; padding:2px 6px; border-radius:3px; background:#E6F1FB; color:#0C447C; font-weight:600;">Tasks</div>
+            <div style="font-size:9px; color:var(--color-text-tertiary);">→</div>
+            <div style="font-size:8px; padding:2px 6px; border-radius:3px; background:#E6F1FB; color:#0C447C; font-weight:600;">Trainer</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sb-cell">
+      <p class="content-label">On screen</p>
+      <div class="content-block">Summary of the full learning cycle: Objectives → Video → Guide → Tasks → HTML Trainer. Each step removes one cognitive barrier.</div>
+    </div>
+    <div class="sb-cell">
+      <div class="rationale-block">The sequence is not default - it is deliberate. Every transition moves knowledge from short-term to long-term memory with psychological safety at each stage.</div>
+      <span class="principle">ADDIE</span>
+      <span class="principle principle-purple">Bloom's Taxonomy</span>
+      <span class="principle principle-amber">Cognitive Load Theory</span>
+    </div>
+  </div>
+
+  <div class="sb-row">
+    <div class="sb-cell">
+      <div class="frame-label">Bloom Alignment Map</div>
+      <div class="mock">
+        <div class="mock-bar"><span>Alignment map · 4 LOs</span></div>
+        <div class="mock-body">
+          <div class="mock-bloom">
+            <div class="mock-bloom-header">Learning outcome</div>
+            <div class="mock-bloom-header">Bloom's level</div>
+            <div class="mock-bloom-header">Activity</div>
+            <div class="mock-bloom-header">Assessment</div>
+            <div class="mock-bloom-cell">Explain why walls are a tool</div>
+            <div class="mock-bloom-cell" style="background:#E6F1FB; color:#0C447C;">Understand</div>
+            <div class="mock-bloom-cell">Video + open response</div>
+            <div class="mock-bloom-cell">Platform Task</div>
+            <div class="mock-bloom-cell">Identify wall types</div>
+            <div class="mock-bloom-cell" style="background:#E6F1FB; color:#0C447C;">Understand</div>
+            <div class="mock-bloom-cell">Video + HTML Trainer</div>
+            <div class="mock-bloom-cell">Multiple choice</div>
+            <div class="mock-bloom-cell">Organize classroom space</div>
+            <div class="mock-bloom-cell" style="background:#FAEEDA; color:#633806;">Analyze</div>
+            <div class="mock-bloom-cell">Practice Guide</div>
+            <div class="mock-bloom-cell">Platform Task</div>
+            <div class="mock-bloom-cell">Choose + implement</div>
+            <div class="mock-bloom-cell" style="background:#EEEDFE; color:#3C3489;">Apply</div>
+            <div class="mock-bloom-cell">Guide + Task</div>
+            <div class="mock-bloom-cell">SMART plan</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sb-cell">
+      <p class="content-label">On screen</p>
+      <div class="content-block">Alignment table showing explicit mapping: each learning outcome → Bloom's level → activity → assessment method. Placed between Frame 01 and Frame 02.</div>
+    </div>
+    <div class="sb-cell">
+      <div class="rationale-block">Makes the instructional logic transparent and verifiable. Demonstrates that every activity has a deliberate purpose - not just content delivery. Required artifact for senior ID positions.</div>
+      <span class="principle principle-purple">Bloom's Taxonomy</span>
+      <span class="principle">ADDIE</span>
+    </div>
+  </div>
+  <div class="sb-row" style="background:none; gap:0; display:block; margin-top:2px;">
+    <div class="sb-cell" style="background:#F7F9FC; border:1.5px solid var(--color-border-secondary); border-radius:var(--border-radius-md); padding:16px 20px;">
+      <div style="font-size:9px; font-weight:600; text-transform:uppercase; letter-spacing:.06em; color:var(--color-text-secondary); margin-bottom:10px;">Post-completion - what happens after the learner finishes the lesson</div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <div style="flex:1; min-width:160px; background:var(--color-background-primary); border:0.5px solid var(--color-border-secondary); border-radius:6px; padding:10px;">
+          <div style="font-size:9px; font-weight:600; color:var(--color-text-primary); margin-bottom:4px;">✅ Lesson marked complete</div>
+          <div style="font-size:11px; color:var(--color-text-secondary); line-height:1.5;">Platform marks Lesson 01 as complete. Progress bar in Block 7 advances. Learner can move to Lesson 02 immediately.</div>
+        </div>
+        <div style="flex:1; min-width:160px; background:var(--color-background-primary); border:0.5px solid var(--color-border-secondary); border-radius:6px; padding:10px;">
+          <div style="font-size:9px; font-weight:600; color:var(--color-text-primary); margin-bottom:4px;">📄 Guide stays permanently</div>
+          <div style="font-size:11px; color:var(--color-text-secondary); line-height:1.5;">The Practice Guide PDF remains accessible in the learner's library after the course ends - a permanent reference tool, not a locked resource.</div>
+        </div>
+        <div style="flex:1; min-width:160px; background:var(--color-background-primary); border:0.5px solid var(--color-border-secondary); border-radius:6px; padding:10px;">
+          <div style="font-size:9px; font-weight:600; color:var(--color-text-primary); margin-bottom:4px;">💬 Moderator feedback arrives async</div>
+          <div style="font-size:11px; color:var(--color-text-secondary); line-height:1.5;">Task 3 feedback is delivered as a notification when the moderator responds. Learner can return to view it without re-doing the task.</div>
+        </div>
+        <div style="flex:1; min-width:160px; background:var(--color-background-primary); border:0.5px solid var(--color-border-secondary); border-radius:6px; padding:10px;">
+          <div style="font-size:9px; font-weight:600; color:var(--color-text-primary); margin-bottom:4px;">📊 Coordinator visibility</div>
+          <div style="font-size:11px; color:var(--color-text-secondary); line-height:1.5;">HTML Trainer results (by topic) and Task 3 photo submissions are visible to the programme coordinator - not shown to the learner as a grade.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
